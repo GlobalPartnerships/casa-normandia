@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Casa Normandía — Respuestas Rápidas para Huéspedes</title>
+  <link rel="icon" href="./icons/ops-icon-192.png" type="image/png">
+
+  <!-- PWA Android / Chrome -->
+  <link rel="manifest" href="./manifest-respuestas.json">
+  <meta name="theme-color" content="#1B4332">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- PWA iOS / Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Respuestas CN">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/ops-apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/ops-icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="./icons/ops-icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-dark: #081c15;
+      --primary-light: #2d6a4f;
+      --accent: #d4a373;
+      --accent-hover: #bc8a5f;
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text: #212529;
+      --text-muted: #6c757d;
+      --border: #e9ecef;
+      --success: #2b9348;
+      --success-light: #d8f3dc;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #128c7e;
+      --radius: 16px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 24px 20px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* Variable Customizer Toolbar */
+    .customizer {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .customizer input,
+    .customizer select {
+      width: 100%;
+      background: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+    }
+
+    /* Category Filter Chips */
+    .category-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 132px;
+      z-index: 90;
+      scrollbar-width: none;
+    }
+
+    .category-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      background: #f1f3f5;
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.3);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Search Bar */
+    .search-box {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px 12px 40px;
+      font-size: 0.95rem;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      opacity: 0.5;
+    }
+
+    /* Message Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:active {
+      transform: scale(0.99);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: #e9ecef;
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-body {
+      background: #fdfdfd;
+      border: 1px solid #f1f3f5;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+      color: #333;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 160px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    /* Actions */
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      min-height: 46px;
+    }
+
+    .btn-copy {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-copy:active {
+      background: var(--primary-light);
+    }
+
+    .btn-copy.copied {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-whatsapp {
+      background: #e7f7ee;
+      color: var(--whatsapp-dark);
+      border: 1px solid rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp:active {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Helper info */
+    .help-card {
+      background: #eef8f3;
+      border: 1px dashed var(--primary-light);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+    }
+
+    .help-card h4 {
+      font-family: 'Outfit', sans-serif;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticky Mobile Header -->
+  <header>
+    <div class="brand">
+      <h1>🏡 Casa Normandía</h1>
+      <span class="badge">Respuestas Rápidas</span>
+    </div>
+
+    <!-- Personalizador en vivo -->
+    <div class="customizer">
+      <input type="text" id="guestName" placeholder="Nombre huésped (ej. Carlos)" value="Huésped"
+        oninput="renderMessages()">
+      <select id="studioSelect" onchange="renderMessages()">
+        <option value="Studio 201">Studio 201 (Tina)</option>
+        <option value="Studio 202">Studio 202 (Compacto)</option>
+        <option value="Studio 203">Studio 203 (Cocina)</option>
+        <option value="Studio 204">Studio 204 (Cocina)</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Categorías táctiles -->
+  <!-- Categorías táctiles -->
+  <nav class="category-scroll" id="categoryNav">
+    <button class="chip active" onclick="filterCategory('todos')">🌟 Todos (45)</button>
+    <button class="chip" onclick="filterCategory('checkin')">🛬 Llegada & Wi-Fi</button>
+    <button class="chip" onclick="filterCategory('transporte')">🚗 Parqueadero & Ruta</button>
+    <button class="chip" onclick="filterCategory('suministros')">🛏️ Sábanas & Suministros</button>
+    <button class="chip" onclick="filterCategory('dotacion')">🍳 Cocina & Tina</button>
+    <button class="chip" onclick="filterCategory('servicios')">🧺 Servicios & Aseo</button>
+    <button class="chip" onclick="filterCategory('salida')">⏰ Salida & Late Checkout</button>
+    <button class="chip" onclick="filterCategory('tra')">📋 Registro TRA & Factura</button>
+    <button class="chip" onclick="filterCategory('bancos')">💳 Cuentas Bancarias</button>
+    <button class="chip" onclick="filterCategory('politicas')">🛡️ Políticas Airbnb</button>
+    <button class="chip" onclick="filterCategory('contingencias')">💧 Agua, Basura & Botiquín</button>
+  </nav>
+
+  <main class="container">
+    <!-- Buscador -->
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Buscar por palabra clave (wifi, banco, tina...)"
+        oninput="searchMessages()">
+    </div>
+
+    <!-- Lista de Mensajes -->
+    <div id="messagesList"></div>
+
+    <!-- Guía de uso rápido para Aristides -->
+    <div class="help-card">
+      <h4>💡 ¿Cómo usarlo en el celular?</h4>
+      <p>1. Escribe el nombre del huésped arriba (ej. Carlos).<br>
+        2. Toca <strong>"Copiar"</strong> en el mensaje que quieras.<br>
+        3. Pégalo en WhatsApp. O toca <strong>"Enviar por WhatsApp"</strong> para abrir la app de una vez.</p>
+    </div>
+  </main>
+
+  <!-- Toast Notifier -->
+  <div class="toast" id="toast">
+    <span>✅</span>
+    <span id="toastMsg">Mensaje copiado al portapapeles</span>
+  </div>
+
+  <script>
+
+    const rawTemplates = [
+      {
+        "id": "msg_2_0_mdkd",
+        "category": "transporte",
+        "title": "Cómo llegar a casa",
+        "tag": "Parqueadero / Movilidad",
+        "text": "Dirección: Cra 71 No 53 72 Barrio Normandía.Llegada en Carro\r\nLa llegada se realiza por la Calle 55, accesible tanto desde la Avenida Boyacá como desde la Avenida Rojas. Hay estacionamiento gratuito en la calle o un parqueadero pago a dos cuadras en la Avenida Rojas.\r\nLlegada en Transmilenio\r\nDesde el aeropuerto, toma el servicio M86 de Transmilenio. Baja en la estación Normandía o en la estación Av. Rojas; ambas están a aproximadamente 15 minutos caminando a la casa. Desde la estación Av. Rojas, hay un servicio alimentador que te deja a solo 2 minutos caminando a la casa.\r\nUbicación de la Casa\r\nLa casa se encuentra a mano derecha si estás mirando hacia el edificio Kashi. Busca una puerta blanca con plantas verdes en el jardín. (ver foto)\r\nÚltimos Pasos al Llegar\r\nUna vez que llegues, puedes escribirnos o llamarnos a nuestro WhatsApp +57 315 616 6760. Alternativamente, puedes tocar el timbre.\r\nTe recibiré en persona para entregarte las llaves, verificar tu identificación y proporcionar algunos documentos para firmar y completar tu check-in oficial.\r\n]. Si tienes alguna duda, no dudes en contactarme. ¡Espero que tengas una excelente llegada!"
+      },
+      {
+        "id": "msg_3_0_ugxv",
+        "category": "tra",
+        "title": "Facturación",
+        "tag": "Legal & Facturación",
+        "text": "Claro, podemos emitir una factura electrónica con la información requerida. El concepto de la factura será **\"hospedaje\"**, cumpliendo con los requisitos para que tu institución cubra los gastos.\r\n\r\nPara proceder con la emisión de la factura:\r\n\r\n- Si deseas que la factura salga a nombre de una **persona natural**, por favor envíanos los siguientes datos: número de cédula, nombre completo, teléfono y correo electrónico.\r\n- Si la factura debe estar a nombre de una **persona jurídica** o empresa, necesitamos el **RUT de la empresa** para crear la factura a su nombre.\r\n\r\nUna vez tengamos esta información, estaremos listos para emitir la factura y confirmar tu reserva. No dudes en enviarnos los datos para proceder. \r\n\r\nEsperamos recibir tu confirmación y tener el gusto de hospedarte.\r\n\r\nSaludos cordiales"
+      },
+      {
+        "id": "msg_4_0_23f9",
+        "category": "dotacion",
+        "title": "Limpieza Adicional",
+        "tag": "Dotación & Cocina",
+        "text": "si necesitas un servicio de limpieza adicional, el costo es de 100.000  . Incluye: limpieza de pisos, baño, cocina y cambio de sábanas y toallas. Avísame con 5 días de anterioridad si te interesa y lo organizamos. Saludos, Marcela."
+      },
+      {
+        "id": "msg_5_0_zm26",
+        "category": "transporte",
+        "title": "Parqueadero diario",
+        "tag": "Parqueadero / Movilidad",
+        "text": "gracias por tu interés. Sí, contamos con un parqueadero en el antejardín disponible para alquilar por día. La tarifa diaria es de 50.000 pesos. Generalmente, el espacio es independiente y exclusivo, pero ocasionalmente puede haber otro vehículo estacionado. En ese caso, coordinaremos el uso para que ambos vehículos puedan entrar y salir sin inconvenientes."
+      },
+      {
+        "id": "msg_6_0_vgee",
+        "category": "transporte",
+        "title": "Parqueadero Mensual",
+        "tag": "Parqueadero / Movilidad",
+        "text": "Hola huésped, gracias por tu interés. Sí, contamos con un parqueadero en el antejardín disponible para alquilar por un mes, con un costo de 560.000 pesos. Generalmente, el espacio es independiente y exclusivo, pero en algunas ocasiones, podría haber otro vehículo estacionado allí. En esos casos, coordinaremos el uso del espacio para que ambos vehículos puedan entrar y salir sin inconvenientes."
+      },
+      {
+        "id": "msg_7_0_pwsq",
+        "category": "checkin",
+        "title": "Reglas de la Casa",
+        "tag": "Llegada & Acceso",
+        "text": "¡Gracias por elegir nuestro alojamiento! Para garantizar que todos disfruten de una estancia cómoda y agradable, hemos preparado una lista de reglas importantes para el uso del espacio.\r\n\r\nPor favor, asegúrate de leerlas antes de tu llegada. Puedes consultarlas en el siguiente enlace: [Enlace a las Reglas de la Casa].\r\n\r\nAlgunos puntos clave incluyen:\r\n\r\nNo fumar dentro del alojamiento ni de la casa: Si fumas, utiliza el balcón o la azotea.\r\nRespeta las horas de silencio: Mantén el ruido al mínimo después de [hora específica].\r\nNo se permiten mascotas, niños o bebés.\r\nProhibidas las fiestas y la presencia de huéspedes no registrados.\r\nMantén el espacio limpio y agradable: Cuida el lugar como si fuera tu propio hogar.\r\nSi te quedas más de 3 días, por favor, recuerda regar las plantas.\r\nSi surge algún inconveniente, estamos aquí para ayudarte a resolverlo de la mejor manera posible. Por favor, no dudes en contactarnos.\r\n\r\n¡Esperamos que disfrutes de tu estancia!\r\nSaludos,\r\n[Tu nombre o el nombre del anfitrión]"
+      },
+      {
+        "id": "msg_8_0_a59a",
+        "category": "checkin",
+        "title": "Wifi",
+        "tag": "Llegada & Acceso",
+        "text": "Encantados de ayudarte! La red wifi se llama [nombre de la red] y la contraseña es [contraseña de wifi]. Por favor, avísame si tienes alguna otra pregunta. ¡Gracias! Aristides & Marcela Anfitriones"
+      },
+      {
+        "id": "msg_9_0_7xaf",
+        "category": "tra",
+        "title": "Prohibición de compartir número de teléfono",
+        "tag": "Legal & Facturación",
+        "text": "gracias por tu interés.  Me alegra mucho que estés considerando esta opción para tu estancia. Según las políticas de Airbnb, no puedo compartir mi número de contacto,  ni enviar archivos antes  antes de que se realice una reserva. Esto es para la seguridad de ambos. Sin embargo, estoy disponible para responder cualquier duda o pregunta que tengas a través de esta plataforma. ¡Espero poder ayudarte pronto!\r\n\r\n\r\nAristides Anfitrion"
+      },
+      {
+        "id": "msg_10_0_8xm9",
+        "category": "bancos",
+        "title": "Solicitud de descuento o precio más bajo",
+        "tag": "Cuentas Bancarias",
+        "text": "Hola huésped, agradezco tu interés en mi propiedad. Actualmente, los precios están establecidos teniendo en cuenta la alta calidad y comodidad del espacio, así como los costos de mantenimiento y servicios adicionales que ofrecemos. Por ahora, no estamos ofreciendo descuentos adicionales. Espero que entiendas. Saludos, Marcela."
+      },
+      {
+        "id": "msg_11_0_cett",
+        "category": "politicas",
+        "title": "Prohibición envío videos o tours virtuales",
+        "tag": "Políticas Airbnb",
+        "text": "Hola [huésped, gracias por tu interés en mi propiedad. Por políticas de Airbnb, no podemos enviar videos ni hacer tours virtuales antes de la reserva para garantizar la seguridad. Puedes ver las fotos y la descripción detallada en el anuncio para tener una idea clara del espacio. Quedo atenta si tienes más dudas. Saludos, Marcela."
+      },
+      {
+        "id": "msg_12_0_1wca",
+        "category": "tra",
+        "title": "Prohibición compartir ubicación exacta antes de reservar",
+        "tag": "Legal & Facturación",
+        "text": "Hola huésped, gracias por tu consulta. Por razones de seguridad, no puedo compartir la ubicación exacta antes de la reserva. Sin embargo, el área general y la proximidad a puntos importantes se encuentran en la descripción del anuncio. Una vez confirmada la reserva, te proporcionaré la dirección exacta. Quedo atenta a cualquier otra pregunta."
+      },
+      {
+        "id": "msg_13_0_inif",
+        "category": "checkin",
+        "title": "Preguntas sobre servicios adicionales",
+        "tag": "Llegada & Acceso",
+        "text": "Contamos con algunos servicios opcionales para hacer su estadía aún más cómoda:  1️⃣Experiencia wellness: Aromas relajantes + flores + jabones 2️⃣Mejora de oficina en casa – silla ergonómica, soporte Laptop, teclado y mouse inalámbricos. 3️⃣Early check-in / Late check-out – sujeto a disponibilidad. 4️⃣ Kits especiales – set 🩷romántico: aviso, snacks y bebidas 5️⃣Upgrade de habitación premium + tina  — +50% sobre su tarifa diaria. Si les interesa alguno de estos extras, solo avísenos y lo organizamos para ustedes. ¡Será un gusto recibirlos y les deseamos una excelente estadía! Saludos,\r\nMarcela"
+      },
+      {
+        "id": "msg_14_0_8vdo",
+        "category": "tra",
+        "title": "Solicitud de pagos fuera de la plataforma",
+        "tag": "Legal & Facturación",
+        "text": "Hola huésped, gracias por tu interés. Para garantizar la seguridad de ambas partes, todos los pagos deben realizarse a través de la plataforma de Airbnb. Esto asegura que ambas partes estén protegidas. No podemos aceptar pagos por fuera de Airbnb. Gracias por tu comprensión. Saludos, Marcela."
+      },
+      {
+        "id": "msg_15_0_vqvq",
+        "category": "checkin",
+        "title": "Check-in early  Costos",
+        "tag": "Llegada & Acceso",
+        "text": "Entiendo que deseas hacer un check-in anticipado. Dependiendo de la disponibilidad, podría ser posible. Entendemos que la flexibilidad es importante, por lo que ofrecemos estos servicios adicionales en función de las horas solicitadas:\r\nSi deseas ingresar antes de la hora regular de check-in (3:00 p.m.), el costo se determina según la cantidad de horas anticipadas:\r\n\r\n Hasta 3 horas antes (12:01 a.m. - 3:00 p.m.): Cargo del 30% de la tarifa diaria.\r\n 3 a 6 horas antes (12:00 a.m. - 9:00 a.m.): Cargo del 50% de la tarifa diaria.\r\n\r\n, avísame si te interesa en esta opción para confirmar disponibilidad y coordinarlo.\r\nEarly Check-In\r\n\r\nMenos de 1 hora: Cargo de 5,000  por hora.\r\n 2 a 6 horas antes (9:01 a.m. - 1:00 p.m.): Cargo del 30% de la tarifa diaria.\r\n 6 a 9 horas antes (6:00 a.m. - 9:00 a.m.): Cargo del 50% de la tarifa diaria.\r\n\r\n\r\nPor favor, avísame si estás interesado en esta opción para confirmar disponibilidad y coordinarlo.\r\n\r\nEn caso de que llegues antes y prefieras no ingresar de inmediato, también podríamos recibir tus maletas y guardarlas hasta que la habitación esté lista. Necesitamos saber tu hora de llegada para organizarlo.\r\n\r\nSi tienes alguna otra duda o petición, no dudes en contactarnos.\r\n\r\n¡Esperamos que disfrutes tu estancia!\r\n\r\nSaludos, Marcela."
+      },
+      {
+        "id": "msg_16_0_hrob",
+        "category": "otros",
+        "title": "Check-out late | Solicitud y disponibilidad",
+        "tag": "General",
+        "text": "Entiendo que deseas hacer un check-out tardío. Dependiendo de la disponibilidad, podría ser posible con un cargo adicional. Por favor avísame si estás interesado, y confirmaremos si es posible en tu caso. Saludos, Marcela."
+      },
+      {
+        "id": "msg_17_0_mln6",
+        "category": "otros",
+        "title": "Modificaciones en la reserva",
+        "tag": "General",
+        "text": "claro, podemos gestionar modificaciones en tu reserva. Por favor, indícame las nuevas fechas o cambios en el número de huéspedes para verificar la disponibilidad y ajustar la reserva en consecuencia. Recuerda que algunos cambios podrían tener un costo adicional. Quedo atenta a tu respuesta."
+      },
+      {
+        "id": "msg_18_0_qw5o",
+        "category": "tra",
+        "title": "Solicitud de cama adicional",
+        "tag": "Legal & Facturación",
+        "text": "gracias por tu consulta. Podemos considerar la adición de una cama extra o modificar la configuración actual si es necesario. Esto podría tener un costo adicional de [costo]. Por favor, avísame si deseas proceder y confirmaré la disponibilidad. Saludos, Marcela."
+      },
+      {
+        "id": "msg_19_0_v0l3",
+        "category": "tra",
+        "title": "Política sobre mascotas o fumar en el alojamiento",
+        "tag": "Legal & Facturación",
+        "text": "En nuestra propiedad, no permitimos [mascotas/fumar] para mantener un ambiente cómodo para todos nuestros huéspedes. Agradecemos tu comprensión. Si tienes alguna otra pregunta, no dudes en contactarme. Saludos, Marcela."
+      },
+      {
+        "id": "msg_20_0_wn3a",
+        "category": "tra",
+        "title": "Servicio de limpieza adicional con cargo extra",
+        "tag": "Legal & Facturación",
+        "text": "ofrecemos un servicio de limpieza adicional por 50.000  . Incluye: limpieza de pisos, baño, cocina y cambio de sábanas y toallas. Si deseas contratar este servicio, por favor avísame. Saludos, Marcela."
+      },
+      {
+        "id": "msg_21_0_4s2x",
+        "category": "tra",
+        "title": "Servicio de lavandería con cargo extra",
+        "tag": "Legal & Facturación",
+        "text": "ofrecemos un servicio de lavandería por carga de aproximadamente 11 kilos. Si deseas utilizar este servicio, házmelo saber para coordinar. Saludos, Marcela."
+      },
+      {
+        "id": "msg_22_0_woxg",
+        "category": "transporte",
+        "title": "Servicio de transporte o traslados con cargo extra",
+        "tag": "Parqueadero / Movilidad",
+        "text": "ofrecemos un servicio de transporte o traslados al aeropuerto/localidad cercana con un costo adicional de [costo]. Si estás interesado en reservar este servicio, por favor avísame con anticipación para coordinar. Saludos, Marcela."
+      },
+      {
+        "id": "msg_23_0_sl1c",
+        "category": "otros",
+        "title": "Acceso a instalaciones adicionales",
+        "tag": "General",
+        "text": "el acceso a [Jardín/BBQ, etc.] está disponible con un cargo adicional de [costo]. Si deseas disfrutar de estas instalaciones, por favor infórmame para reservar el acceso. Saludos, Marcela."
+      },
+      {
+        "id": "msg_24_0_8evj",
+        "category": "checkin",
+        "title": "Check-in/check-out fuera del horario regular con costo extra",
+        "tag": "Llegada & Acceso",
+        "text": "Entendemos que la flexibilidad es importante y podemos ofrecerte y  gestionar un check-in/check-out fuera del horario regular, sujeto a un cargo adicional. Por favor, avísame si estás interesado para confirmar la disponibilidad y coordinar. Saludos, Marcela."
+      },
+      {
+        "id": "msg_25_0_11w4",
+        "category": "checkin",
+        "title": "Checkout llaves en Buzon",
+        "tag": "Llegada & Acceso",
+        "text": "Espero que hayas disfrutado tu estancia con nosotros. Hoy necesitas hacer el check-out antes de las 11am. \r\n\r\nAsegúrate de dejar apagados los aparatos electrónicos, cerrar ventanas y puertas de manera correcta cuando salgas. \r\n\r\nPuedes dejar las llaves en el buzón de correspondencia que encuentras en la salida (Envío Foto). Si necesitas algo más, no dudes en contarme.\r\n\r\n\r\n¡Buen viaje!"
+      },
+      {
+        "id": "msg_26_0_mmjt",
+        "category": "checkin",
+        "title": "Check In late despues de las 8 pm",
+        "tag": "Llegada & Acceso",
+        "text": "Gracias por elegir nuestro espacio para tu estadía. Entendemos que los horarios pueden variar, por lo que también ofrecemos la opción de Late Check-In para facilitar tu llegada.\r\n\r\nNuestro horario de check-in regular es de 3 p.m. a 8 p.m. Para llegadas fuera de este horario, hemos definido las siguientes tarifas:\r\n\r\nLate Check-In:\r\n\r\nEntre las 8 p.m. y las 11 p.m.: Cargo del 20% de la tarifa de la noche.\r\nEntre las 11 p.m. y las 2 a.m.: Cargo del 40% de la tarifa de la noche.\r\nPor ejemplo, si la tarifa de tu noche es de 120,000  :\r\n\r\nUn Late Check-In entre las 8 p.m. y las 11 p.m. tendría un cargo de 24,000  .\r\nUn Late Check-In entre las 11 p.m. y las 2 a.m. tendría un cargo de 48,000  .\r\nSi deseas hacer uso de esta opción, por favor avísame para coordinar tu llegada y asegurar que todo esté listo para recibirte de la mejor manera.\r\n\r\n¡Esperamos que esta flexibilidad te sea útil y te deseamos una excelente estadía!\r\n\r\nSaludos,\r\nMarcela"
+      },
+      {
+        "id": "msg_27_0_bq73",
+        "category": "bancos",
+        "title": "Restricciones de servicio de agua.",
+        "tag": "Cuentas Bancarias",
+        "text": "Te informamos que debido a la situación actual de los embalses en Bogotá, los niveles de agua están en estado crítico. La Alcaldía de Bogotá ha  implementado restricciones de servicio de agua.\r\n\r\nEsta situación se ha presentado a lo largo de este año y, cada 10 días, se realizan estos cortes. Es importante que planifiquen su consumo de agua durante su estancia. Pueden consultar los turnos de suspensión de agua y la fecha y hora de corte y reconexión en el sector utilizando la opción Cortes de agua en el menú de la aplicación Chatico.\r\n\r\nEsta es la información de cortes actual para nuestro predio:\r\n\r\nTurno: Turno 2\r\nFecha de inicio: 5-11-2024\r\nHora de inicio: 8:00 am\r\nFecha de fin: 6-11-2024\r\nHora de fin: 7:59 am\r\n\r\nTengan en cuenta que los cortes van a durar 24 horas. En algunos sectores, la reconexión puede durar un par de horas más de lo establecido.\r\n\r\nLes informamos regularmente para que se preparen. Si lo desean, podemos prestarles un balde para la recolección de agua.\r\n\r\nLes agradecemos su comprensión y colaboración para hacer un uso responsable del agua.\r\n\r\n#JuntosporElAgua\r\n\r\nAtentamente,\r\n\r\nAristides y Marcela"
+      },
+      {
+        "id": "msg_28_0_2sq5",
+        "category": "tra",
+        "title": "Trash Collection and Cleaning Service",
+        "tag": "Legal & Facturación",
+        "text": "Quería compartir contigo algunos detalles importantes sobre la recolección de basura y el servicio de limpieza durante tu estancia.\r\n\r\n** Recogida de basura:**\r\nEn nuestra zona, los días de recolección de basura son martes, jueves y sábados por la noche. Puedes colocar la basura frente a la casa a última hora de la tarde o por la noche en esos días. Para tu información, aquí están las regulaciones de separación de residuos en Bogotá:\r\n\r\n* Separación de residuos en cada departamento:\r\n- Bolsa blanca incluida : residuos reciclables.\r\n- Se proporciona cubeta metálica o verde: residuos orgánicos.\r\n- Bolsa negra (Baño): residuos mezclados no reciclables.\r\n\r\n- **Procedimientos:**\r\n- Coloca las bolsas verdes y negras en frende de la casa en el lugar autorizado y cercano a la hora (9pm) para que la camioneta de recolección del operador las recoja.\r\n\r\n** Servicio de limpieza:**\r\nPara estancias prolongadas, como la tuya, ofrecemos un servicio de limpieza gratuito a mitad de la estancia para que tu estancia sea aún más agradable. Esto significa que a partir del día 15 de tu estadía, podemos coordinar este servicio.\r\n\r\nSi tienes cualquier otra pregunta o necesitas más información, no dudes en contactarnos. Estamos aquí para ayudarte con cualquier cosa que necesites.\r\n\r\nQuedo a la espera de tus comentarios.\r\n\r\nUn saludo,\r\n\r\nAristides y Marcela"
+      },
+      {
+        "id": "msg_29_0_dhtb",
+        "category": "tra",
+        "title": "Mejorate pronto/ Hope you get better soon",
+        "tag": "Legal & Facturación",
+        "text": "Lamento saber que no te sientes bien. Tenemos un botiquín disponible que incluye acetaminofén, lo cual podría ayudarte con la fiebre y los dolores.\r\n\r\nDado que Bogotá está a gran altitud, algunos huéspedes experimentan síntomas leves de mal de altura, lo que podría explicar por qué sientes frío y molestias. Una taza de té de coca podría ayudar a aliviar los síntomas, y con gusto te lo podemos ofrecer si quieres probarlo.\r\n\r\nSi prefieres algo de una farmacia, aquí tienes algunas opciones cercanas en la zona de Normandía:\r\n\r\nDroguería La Rebaja Normandía\r\nDirección: Cra. 71B #535, Engativá, Bogotá, Cundinamarca\r\nTeléfono: +57 317 3004444\r\nAbierto las 24 horas\r\nSitio web: larebajavirtual.com\r\n\r\nFarmatodo\r\nDirección: Calle 53, Av. Boyacá #72-49, Bogotá, Cundinamarca\r\nTeléfono: +57 (601) 7469000\r\nAbierto las 24 horas\r\n\r\nDéjame saber cómo más puedo ayudarte. Tu bienestar es nuestra prioridad, ¡y espero que te sientas mejor pronto!\r\n\r\nSaludos,"
+      },
+      {
+        "id": "msg_30_0_d26b",
+        "category": "contingencias",
+        "title": "Bucket for Water Restriction Days",
+        "tag": "Agua, Basuras & Cuidados",
+        "text": "Queríamos informarte sobre las medidas que hemos tomado para los días de restricción de agua durante tu estadía.\r\n\r\nEn estos días, pondremos a disposición un balde de agua de lluvia en el primer piso para tu comodidad. Esta agua se puede utilizar para fines no potables, como el uso en el inodoro. El balde estará disponible a partir de las 12 del mediodía en esos días.\r\n\r\nPor favor, no dudes en contactarnos si tienes alguna pregunta o si podemos ayudarte en algo más para que tu estadía sea más cómoda.\r\n\r\nGracias por tu comprensión, y esperamos que esta solución te sea de ayuda durante los días de restricción.\r\n\r\nSaludos cordiales,\r\nAristides & Marcela\r\nTus anfitriones de Airbnb"
+      },
+      {
+        "id": "msg_31_0_zdda",
+        "category": "tra",
+        "title": "Uso de TV e Internet",
+        "tag": "Legal & Facturación",
+        "text": "Hola [nombre del huésped], Nos complace informarte que el apartamento cuenta con un televisor y conexión a internet para que disfrutes al máximo de tu estadía. A continuación, te dejamos una breve explicación sobre cómo usar el televisor y la conexión a internet: Televisión e Internet: La señal de internet está activa y debería funcionar correctamente durante tu estancia. Podrás acceder a plataformas de streaming como YouTube, Netflix y otras. Solo necesitas ingresar con tus propios datos de acceso para cada aplicación. Esperamos que disfrutes de tu estancia. Si tienes alguna otra pregunta, no dudes en contactarnos. Atentamente, [Nombre del anfitrión]"
+      },
+      {
+        "id": "msg_32_0_x46v",
+        "category": "salida",
+        "title": "Reviews a huespedes",
+        "tag": "Salida & Reseñas",
+        "text": "Recientemente tuvimos el placer de hospedar a XXX en nuestro espacio. Fue una experiencia muy positiva. Estoy seguro de que disfrutarás hospedarlo. ¡Solo puedo recomendarlos!"
+      },
+      {
+        "id": "msg_33_0_qghj",
+        "category": "checkin",
+        "title": "Bienvenida, Registro y Autorización de datos",
+        "tag": "Llegada & Acceso",
+        "text": "¡Gracias por elegir nuestro estudio en Casa Normandía para tu próxima estadía!\r\nTu visita se acerca rápidamente, así que quiero comunicarme para responder cualquier pregunta o duda de último momento.\r\nEstaremos muy preparados para recibirles. ¿Podrías informarnos a qué hora esperas llegar? Queremos asegurarnos de estar disponibles para recibirte y facilitarte el proceso de check-in.\r\nAdemás, te pedimos que completes el \"Registro de Huéspedes y Autorización de datos\" para recoger tu información de viaje, personal y la de tu acompañante en el siguiente formulario: https://forms.gle/JRicQokLquVgCDU97  \r\nEste paso es muy importante ya que es necesario para autorizar tu ingreso a la propiedad. Desde hace algún tiempo, el Ministerio de Comercio, Industria y Turismo exige el diligenciar la Tarjeta de Registro de Alojamiento (TRA), como parte de las regulaciones del sector turístico.\r\nEn este mismo sentido, puedes revisar nuestras polìticas y las reglas adicionales de la casa.\r\nPor favor, no dudes en contactarnos si necesitas ayuda para confirmar tu reserva o si tienes alguna otra pregunta. ¡Estamos aquí para ayudarte en todo lo que necesites!\r\nAtentamente,\r\n\r\nMarcela Sanchez"
+      },
+      {
+        "id": "msg_34_0_7kj4",
+        "category": "checkin",
+        "title": "Check-in normal",
+        "tag": "Llegada & Acceso",
+        "text": "Tu visita del XXX se acerca rápidamente. A continuación envío  algunos detalles que necesitarás:\r\nEl apartamento está ubicado en Normandía, Cra 71 No 53 - 72, cuando llegues es importante consolidar nuestro contrato de arrendamiento. \r\n\r\nEn nuestra \"Guia de llegada\" encuentras la descripción de la llegada a la casa, recuerda que nuestro horario de checking es de 3 a 7 pm debes consultar con nosotros para recibirte fuera de este horario. Entiendo que has estimado tu llegada a las inicio de la variable\r\n[hora de llegada]fin de la variable\r\n\r\nPuedes recoger las llaves a tu llegada, simplemente timbrando en la reja de la entrada o llamando a nuestro celular.\r\nLa red de Wi-Fi es \"Casa Normandía\" y la clave es \"Princesas01\".\r\n\r\nRecuerda leer las reglas de la casa que se encuentran en la descripción del espacio. Es importante que todas las personas que ingresen estén registradas con los datos solicitados en nuestro primer mensaje, sin excepciones.\r\n\r\nSi eres quien se hospedará, si vienes acompañado o si has realizado la reservación para un tercero, asegúrate de que todos los involucrados conozcan la información que les enviamos. Al proceder con la reserva, se sobreentiende que todos aceptan las condiciones y reglamentaciones de nuestro espacio.\r\n\r\nNuestro check-in regular es a partir de las 3:00 p.m., pero si necesitas ingresar antes, ofrecemos la opción de early check-in con un costo adicional, según la cantidad de horas anticipadas. No dudes en consultarnos para más detalles.\r\n\r\nSi necesitas orientación sobre Bogotá o el sector, puedes consultar nuestras guías o preguntarnos directamente.\r\n\r\nEstaremos atentos a tu llegada.\r\n\r\nSaludos,\r\nAristides y Marcela"
+      },
+      {
+        "id": "msg_35_0_35l3",
+        "category": "transporte",
+        "title": "Upsell estadías medias",
+        "tag": "Parqueadero / Movilidad",
+        "text": "Asunto: Mejora tu experiencia en Casa Normandía ✨\r\n\r\nHola [Nombre del huésped],\r\n\r\n¡Gracias por elegir Casa Normandía alojamiento independiente para tu próxima estadía! Queremos que tu experiencia sea aún más cómoda y especial, por eso te ofrecemos algunas opciones exclusivas para personalizar tu estancia:\r\n\r\n🌟 Upgrade de habitación: Disfruta de más espacio y una tina relajante por solo un 30% adicional.\r\n🧺 Servicio de lavandería: No te preocupes por la ropa sucia, nosotros nos encargamos por $100,000 COP por carga (hasta 11 kg).\r\n🥐 Desayuno artesanal: Deléitate con un desayuno local y saludable preparado por nuestros chefs aliados.\r\n🚖 Transporte privado: Viaja con comodidad con nuestro servicio de recogida o traslado al aeropuerto.\r\n💻 Coworking & Café: Accede a un espacio tranquilo con WiFi de alta velocidad y café ilimitado.\r\n🧹 Limpieza extra: Si deseas mantener tu espacio impecable, ofrecemos servicio adicional de limpieza.\r\n\r\nSi te interesa alguna de estas opciones, solo responde a este correo o escríbenos por WhatsApp para coordinarlo antes de tu llegada.\r\n\r\n¡Nos vemos pronto en Casa Normandía alojamiento independiente!\r\n\r\nSaludos,\r\n[Tu Nombre / Equipo Casa Normandía alojamiento independiente]"
+      },
+      {
+        "id": "msg_36_0_yq0g",
+        "category": "tra",
+        "title": "Información sobre ruido en Casa Normandía",
+        "tag": "Legal & Facturación",
+        "text": "Actualmente, hay dos construcciones justo al lado de la casa que trabajan de 8 a.m. a 6 p.m., y en este sector también se oyen los aviones.\r\n\r\nNosotros usamos tapaoídos y no tenemos problema, pero quizá no seamos el lugar ideal para tu visita.\r\n\r\nEspero que encuentres un lugar adecuado y te deseo un buen viaje.\r\n\r\n¡Saludos!"
+      },
+      {
+        "id": "msg_37_0_7sca",
+        "category": "tra",
+        "title": "Detalles cocina el estudio 202",
+        "tag": "Legal & Facturación",
+        "text": "El espacio es ideal para estancias cortas (recomendamos máximo 5 días), pero hemos recibido huéspedes que llegan por un par de días y terminan extendiendo hasta 10 días. Allí cuentas con:\r\n\r\nUn espacio compacto con área de comedor/trabajo individual y utensilios básicos:  cubiertos y platos.\r\nCalentador de agua eléctrico.\r\nAdemás, a menos de 100 metros puedes encontrar una gran variedad de opciones de comida, disponibles desde muy temprano hasta tarde en la noche y para todos los presupuestos.\r\n\r\nSi necesitas algo más, podemos conversarlo y ver si podemos prestarte algunos elementos adicionales.\r\n\r\n¡Déjame saber si tienes más preguntas!\r\n\r\nSaludos."
+      },
+      {
+        "id": "msg_38_0_104m",
+        "category": "dotacion",
+        "title": "Tina Bathtub",
+        "tag": "Dotación & Cocina",
+        "text": "La tina mide 150x70 cm. 🙂\r\n\r\n¡Quedo atenta si tienes más preguntas!\r\n\r\nSaludos."
+      },
+      {
+        "id": "msg_39_0_nwsz",
+        "category": "checkin",
+        "title": "Primer mensaje Booking o customers",
+        "tag": "Llegada & Acceso",
+        "text": "¡Gracias por elegir nuestro estudio en Casa Normandía para tu próxima estadía!\r\nTu visita se acerca rápidamente, así que quiero comunicarme para responder cualquier pregunta o duda de último momento.\r\n\r\nEstaremos muy preparados para recibirles.Queremos asegurarnos de estar disponibles para recibirte y facilitarte el proceso de check-in. Además, te pedimos que completes el \"Registro de Huéspedes y Autorización de datos\" para recoger tu información de viaje, personal y la de tu acompañante en el siguiente formulario: https://forms.gle/JRicQokLquVgCDU97 \r\n\r\nEste paso es muy importante ya que es necesario para autorizar tu ingreso a la propiedad. Desde hace algún tiempo, el Ministerio de Comercio, Industria y Turismo exige el diligenciar la Tarjeta de Registro de Alojamiento (TRA), como parte de las regulaciones del sector turístico.\r\n\r\nDe la misma manera, para autorizar tu ingreso a la propiedad, es indispensable haber completado el formato anterior, revisar las identificaciones en fisico de todos los huéspedes y el comprobante de pago a tu llegada. \r\n\r\nEstos son las opciones en donde puedes consignar para cumplir con este último requerimiento:\r\n\r\n1) Cuenta de Ahorros \r\nNo 62632937089\r\nBancolombia\r\nMarcela Sánchez Vargas\r\nCC 52884674\r\n2) Cuenta Empresarial \r\nNo 9011861503\r\nGlobal 66\r\nNombre: Gpmf S.A.S.\r\nDocumento: 9011861503\r\n\r\n\r\nEn este mismo sentido, adjunto en el correo encontrarás nuestras políticas y reglas adicionales de la casa, incluyendo políticas de tratamiento de datos.\r\n\r\nPor favor, no dudes en contactarnos si necesitas ayuda para confirmar\r\ntu reserva o si tienes alguna otra pregunta. ¡Estamos aquí para\r\nayudarte en todo lo que necesites!\r\n\r\nAtentamente,"
+      },
+      {
+        "id": "msg_40_0_kxz2",
+        "category": "tra",
+        "title": "Upsell de equipo de oficina",
+        "tag": "Legal & Facturación",
+        "text": "¿Vas a trabajar durante tu estancia?\r\nTe ofrecemos nuestro Paquete Oficina Premium con silla ergonómica, pantalla externa y periféricos.\r\nIdeal para videollamadas o largas jornadas cómodas.\r\nPrecio especial por noche o por estadía completa. Escríbenos si deseas reservarlo."
+      },
+      {
+        "id": "msg_41_0_nx46",
+        "category": "dotacion",
+        "title": "Upsells para parejas en estancias cortas",
+        "tag": "Dotación & Cocina",
+        "text": "Si vienen en plan romántico o simplemente quieren aprovechar al máximo su estadía, tenemos algunas experiencias para hacerla aún más especial 💛:\r\n\r\n💫 Upgrade de habitación con tina  — desde +0% sobre su tarifa.\r\n🍷 Kit romántico: Vino + chocolates artesanales + velas por solo $[valor].\r\n🕯️ Cena íntima o picnic privado: Para compartir algo especial sin salir del alojamiento independiente.\r\n🛁 Experiencia wellness: Masajes relajantes en pareja, en la comodidad de su habitación.\r\n🕰️ Late check-out: Quédense un rato más sin preocuparse por la hora.\r\n\r\nSi les interesa alguna de estas opciones, solo escríbanos por aquí y lo organizamos para ustedes.\r\n\r\n¡Nos vemos muy pronto!\r\n—Equipo Casa Normandía alojamiento independiente"
+      },
+      {
+        "id": "msg_42_0_tr8x",
+        "category": "tra",
+        "title": "Upsell Servicio de Lavandería",
+        "tag": "Legal & Facturación",
+        "text": "🧺 SERVICIO DE LAVANDERÍA Viaja ligero, nosotros nos encargamos de tu ropa.\r\n\r\nCÓMO FUNCIONA:\r\n\r\n    Solicítalo: Escríbenos por WhatsApp para confirmar disponibilidad.\r\n\r\n    Entrega: Pon tu ropa en la canasta amarilla y déjala frente a tu puerta.\r\n\r\n    Tiempo: Te devolveremos la canasta con tu ropa limpia y seca en 24 a 48 horas (según el volumen).\r\n\r\n⚠️ IMPORTANTE:\r\n\r\n    Solo Lavado y Secado: La ropa se entrega sin planchar.\r\n\r\n    Plancha Gratis: Si necesitas planchar, encontrarás una plancha y mesa en el armario café del pasillo.\r\n\r\n    Tipo de Ropa: Solo aceptamos ropa apta para lavadora y secadora estándar. No lavamos prendas delicadas, lana, seda o que requieran tintorería (Dry Clean). No nos hacemos responsables por prendas que destiñan o encojan si no son aptas para máquina.\r\n\r\n💰 PRECIO Y PAGO:\r\n\r\n    Costo por carga (aprox 3-4 kg): $ [PONER PRECIO] COP.\r\n\r\n    Pago: Efectivo o Transferencia Bancaria (Nequi/Bancolombia) al momento de la entrega."
+      },
+      {
+        "id": "msg_43_0_wsid",
+        "category": "suministros",
+        "title": "Cambio sabanas + 20 días",
+        "tag": "Lencería & Suministros",
+        "text": "Tenemos, un servicio de cambio de sábanas 🛏️ incluido.\r\nEn estancias de más de 20 días, como la tuya, incluimos un cambio de sábanas aproximadamente a la mitad de la estadía para que tu experiencia sea más cómoda.\r\n\r\nSi te parece bien, desde mañana podemos coordinar este servicio, solo si así lo deseas.\r\n\r\nQuedo atenta a tus comentarios 🙂"
+      },
+      {
+        "id": "msg_44_0_bugg",
+        "category": "salida",
+        "title": "Late Check-out: costos",
+        "tag": "Salida & Reseñas",
+        "text": "Hola 👋, gracias por tu mensaje.\r\nNuestro horario de check-out regular es a las 11 a.m..\r\nPara salidas después de esa hora, ofrecemos la opción de Late Check-Out, con los siguientes cargos:\r\n\r\nLate Check-Out:\r\n\r\nEntre las 11 a.m. y las 2 p.m.: 30% de la tarifa de la noche\r\nEntre las 2 p.m. y las 7 p.m.: 50% de la tarifa de la noche\r\nDespués de las 7 p.m.: 100% de la tarifa de la noche (equivale a una noche adicional).\r\n\r\n👉 Por ejemplo, si tu tarifa es de 120.000:\r\n\r\nCheck-out hasta las 3 p.m. = 36.000\r\n\r\nCheck-out hasta las 8 p.m. = 60.000\r\n\r\nCheck-out después de las 8 p.m. = 120.000\r\n\r\nSi deseas tomar alguna de estas opciones, por favor avísame para coordinar y asegurar que tu salida sea lo más cómoda posible.\r\n\r\n¡Gracias nuevamente por hospedarte con nosotros!\r\n\r\nSaludos,\r\nMarcela"
+      },
+      {
+        "id": "msg_45_0_bqwz",
+        "category": "salida",
+        "title": "Buen regreso",
+        "tag": "Salida & Reseñas",
+        "text": "Gracias por elegir nuestro espacio. Espero que hayan tenido un buen regreso a Quito. ¡Serán siempre bienvenidos cuando deseen volver!"
+      },
+      {
+        "id": "msg_Cuentas_Bancarias_Global_66_ptzq",
+        "category": "bancos",
+        "title": "Pago COP EUR o USD",
+        "tag": "Cuentas Bancarias",
+        "text": "For Euros Bank 1: Bank Name: The Currency Cloud Limited\r\nAccount Holder Name: GPMF S.A.S.\r\nIBAN: GB73TCCL00997916647512\r\nBank Address: 12 Steward Street, The Steward Building, London, E1 6FQ, GB\r\nFor US Dollars Bank 2 Bank Name: Community Federal Savings Bank\r\nAccount Holder Name: GPMF S.A.S.\r\nAccount Number: 8332045434\r\nAccount Type: Checking\r\nRouting Number: 026073150\r\nSwift / BIC: CMFGUS33\r\nBank Address 5 Penn Plaza, 14th Floor, New York, NY 10001, US\r\nRecibir ACH es gratis. Recibir Wire o Swift tiene un costo de 10.00 USD\r\n\r\nFor Colombian Pesos Bank 3 Bank Name: Global66\r\nAccount Holder Name: GPMF S.A.S.\r\nAccount Number: 9011861503\r\n9011861503"
+      }
+    ];
+    const templates = rawTemplates.map(t => ({
+      id: t.id,
+      category: t.category,
+      title: t.title,
+      tag: t.tag,
+      getText: (name, studio) => {
+        let txt = t.text;
+        txt = txt.replace(/\[Nombre\]/gi, name);
+        txt = txt.replace(/\{\{NOMBRE_HUESPED\}\}/gi, name);
+        txt = txt.replace(/\{\{NOMBRE\}\}/gi, name);
+        txt = txt.replace(/\[huésped\]/gi, name);
+        txt = txt.replace(/\[nombre del huésped\]/gi, name);
+        txt = txt.replace(/\{\{NUMERO_APTO\}\}/gi, studio);
+        txt = txt.replace(/\{\{TIPO_ESTUDIO\}\}/gi, studio);
+        txt = txt.replace(/\[Tipo de Espacio\]/gi, studio);
+        return txt;
+      }
+    }));
+
+    let currentCategory = 'todos';
+    let searchQuery = '';
+
+    function getGuestName() {
+      const val = document.getElementById('guestName').value.trim();
+      return val ? val : 'Huésped';
+    }
+
+    function getStudio() {
+      return document.getElementById('studioSelect').value;
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      event.target.classList.add('active');
+      renderMessages();
+    }
+
+    function searchMessages() {
+      searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+      renderMessages();
+    }
+
+    function renderMessages() {
+      const container = document.getElementById('messagesList');
+      const name = getGuestName();
+      const studio = getStudio();
+
+      const filtered = templates.filter(t => {
+        const matchesCategory = currentCategory === 'todos' || t.category === currentCategory;
+        const textContent = t.getText(name, studio).toLowerCase();
+        const matchesSearch = !searchQuery ||
+          t.title.toLowerCase().includes(searchQuery) ||
+          textContent.includes(searchQuery);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 40px 20px; color: var(--text-muted);">
+            <p style="font-size: 2rem; margin-bottom: 8px;">🔍</p>
+            <p>No se encontraron mensajes con esa búsqueda.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(t => {
+        const text = t.getText(name, studio);
+        const encodedText = encodeURIComponent(text);
+        return `
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">${t.title}</h3>
+              <span class="card-tag">${t.tag}</span>
+            </div>
+            <div class="card-body" id="text-${t.id}">${escapeHtml(text)}</div>
+            <div class="card-actions">
+              <button class="btn btn-copy" onclick="copyMessage('${t.id}', this)">
+                <span>📋 Copiar</span>
+              </button>
+              <a class="btn btn-whatsapp" href="https://wa.me/?text=${encodedText}" target="_blank">
+                <span>💬 WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.innerText = text;
+      return div.innerHTML;
+    }
+
+    function copyMessage(id, btn) {
+      const name = getGuestName();
+      const studio = getStudio();
+      const item = templates.find(t => t.id === id);
+      if (!item) return;
+
+      const text = item.getText(name, studio);
+
+      navigator.clipboard.writeText(text).then(() => {
+        if (navigator.vibrate) navigator.vibrate(40);
+        showToast("¡Copiado! Listo para pegar en WhatsApp");
+        btn.classList.add('copied');
+        btn.innerHTML = "<span>✅ ¡Copiado!</span>";
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = "<span>📋 Copiar</span>";
+        }, 2000);
+      }).catch(err => {
+        // Fallback
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast("¡Copiado al portapapeles!");
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // Initial render
+    renderMessages();
+  </script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('[PWA] Service Worker activo en scope:', reg.scope))
+          .catch((err) => console.warn('[PWA] Error SW:', err));
+      });
+    }
+  </script>
+</body>
+
+</html>
